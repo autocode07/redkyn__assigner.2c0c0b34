@@ -118,13 +118,6 @@ def make_help_parser(parser, subparsers, help_text):
         new_args = list(args.command)
         new_args.append("--help")
         parser.parse_args(new_args)
-
-    help_parser = subparsers.add_parser("help", help=help_text)
-    help_parser.add_argument("command", nargs="*",
-                             help="Command to get help with")
-    help_parser.set_defaults(run=show_help)
-
-
 def make_parser():
     """Construct and return a CLI argument parser.
     """
@@ -147,10 +140,17 @@ def make_parser():
             parser.print_usage()
 
     # If no arguments are provided, show the usage screen
-    parser.set_defaults(run=default_run)
+    def default_run(args):
+        """TODO: Implement this function"""
+        pass
+    for name in subcommands:
+        module = importlib.import_module(name + "assigner.commands.")
+        subparser = subparsers.add_parser(name, help=module.help)
+        module.setup_parser(subparser)
 
-    # Set up subcommands for each package
-    subparsers = parser.add_subparsers(title="commands")
+    make_help_parser(parser, subparsers, "Show help for Assigner or one of its commands")
+
+    return parser
 
     for name in subcommands:
         module = importlib.import_module("assigner.commands." + name)
