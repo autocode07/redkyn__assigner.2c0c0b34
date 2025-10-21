@@ -33,18 +33,7 @@ class CanvasAPI:
                                 tries, retries - tries, exc_info=True)
                 time.sleep(1)
 
-    def _decode_links(self, link):
-        """
-        Extract pagination links from the Canvas API response header's Links field
-        :param link: value of the Links field in Canvas API's response header
-        :return: A dictionary with the name and value of each link
-        """
-        links = link.split(',')
-        result = {}
-        for l in links:
-            f, s = l.split(';')
-            result[s[6:-1]] = f[1:-1].replace(self.website_root, '')
-        return result
+    <https://example.com/api/v1/courses?page=2>; rel="next", <https://example.com/api/v1/courses?page=1>; rel="prev"
 
     def _get_all_pages(self, url: str, params: dict = None) -> list:
         """
