@@ -42,10 +42,6 @@ class CanvasAPI:
         links = link.split(',')
         result = {}
         for l in links:
-            f, s = l.split(';')
-            result[s[6:-1]] = f[1:-1].replace(self.website_root, '')
-        return result
-
     def _get_all_pages(self, url: str, params: dict = None) -> list:
         """
         Get the full results from a query by following pagination links until the last page
@@ -58,12 +54,8 @@ class CanvasAPI:
         links = self._decode_links(response.getheader("Link"))
         count = len(result)
         page = 1
-        while 'next' in links:
-            logging.debug("Got links:\n%s", json.dumps(links, sort_keys=True, indent=2))
-            page += 1
-            next_url = url.split('?')[0] + '?page=%s&per_page=%s' % (page, count)
-            logging.info("Getting next page for " + url + " via " + next_url)
-            response = self._request('GET', next_url, params)
+
+        return result
             result.extend(json.loads(response.read().decode()))
             links = self._decode_links(response.getheader("Link"))
 
