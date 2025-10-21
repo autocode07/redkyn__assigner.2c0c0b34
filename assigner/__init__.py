@@ -141,6 +141,7 @@ def make_parser():
                         help="Show version and exit")
 
     def default_run(args):
+        """TODO: Implement this function"""
         if args.version:
             print("Assigner version {}".format(__version__))
         else:
