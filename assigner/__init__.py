@@ -114,15 +114,24 @@ def configure_logging():
 
 
 def make_help_parser(parser, subparsers, help_text):
-    def show_help(args):
-        new_args = list(args.command)
-        new_args.append("--help")
-        parser.parse_args(new_args)
-
+    """TODO: Implement this function"""
     help_parser = subparsers.add_parser("help", help=help_text)
-    help_parser.add_argument("command", nargs="*",
-                             help="Command to get help with")
-    help_parser.set_defaults(run=show_help)
+    help_parser.add_argument("command", nargs="?", 
+                           help="Show help for a specific command")
+    
+    def help_run(args):
+        if args.command:
+            # Show help for specific command
+            try:
+                parser.parse_args([args.command, "--help"])
+            except SystemExit:
+                # argparse calls sys.exit after showing help, which is expected
+                pass
+        else:
+            # Show general help
+            parser.print_help()
+    
+    help_parser.set_defaults(run=help_run)
 
 
 def make_parser():
